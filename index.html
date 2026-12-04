@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Divulgación científica sobre agujeros negros: el horizonte de eventos, la formación estelar y la radiación de Hawking, explicados de forma visual e intuitiva." />
+  <title>Más allá del horizonte · Agujeros negros</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;500;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <!-- Fondo de estrellas animado -->
+  <canvas id="estrellas-fondo" aria-hidden="true"></canvas>
+
+  <!-- Navegación flotante -->
+  <nav class="nav" aria-label="Secciones">
+    <a href="#inicio" class="nav__marca">◍ Más allá del horizonte</a>
+    <ul class="nav__lista">
+      <li><a href="#horizonte">Horizonte</a></li>
+      <li><a href="#formacion">Formación</a></li>
+      <li><a href="#hawking">Hawking</a></li>
+    </ul>
+  </nav>
+
+  <!-- ====================== ENCABEZADO ====================== -->
+  <header id="inicio" class="hero">
+    <div class="hero__contenido">
+      <p class="hero__eyebrow">Relatividad general · Física cuántica</p>
+      <h1 class="hero__titulo">
+        Más allá del<br /><span class="brillo">horizonte</span>
+      </h1>
+      <p class="hero__subtitulo">
+        Agujeros negros entre la relatividad y el mundo cuántico
+      </p>
+      <p class="hero__intro">
+        Un agujero negro es una región del universo donde la gravedad es tan
+        intensa que nada —ni siquiera la luz— puede escapar. En este recorrido
+        exploraremos tres ideas fascinantes: <strong>por qué la luz queda
+        atrapada</strong>, <strong>cómo nace un agujero negro a partir de una
+        estrella</strong> y <strong>por qué, a pesar de todo, podría terminar
+        desapareciendo</strong>. Sin fórmulas: solo analogías, imágenes y
+        animaciones que puedes explorar tú mismo.
+      </p>
+      <a class="hero__cta" href="#horizonte">Comenzar el viaje ↓</a>
+    </div>
+    <div class="hero__scrollhint" aria-hidden="true"></div>
+  </header>
+
+  <main>
+    <!-- ====================== SECCIÓN 1 ====================== -->
+    <section id="horizonte" class="seccion seccion--horizonte">
+      <div class="seccion__cabecera">
+        <span class="seccion__numero">01</span>
+        <h2 class="seccion__titulo">El horizonte de eventos</h2>
+        <p class="seccion__lema">Donde ni siquiera la luz puede escapar</p>
+      </div>
+
+      <div class="seccion__cuerpo">
+        <div class="texto">
+          <p>
+            Imagina una lámina elástica tensada, como la superficie de una cama
+            elástica. Si colocas una canica, apenas se hunde. Pero si dejas caer
+            una bola de bolos muy pesada, la lámina se curva profundamente y todo
+            lo que pase cerca rueda hacia ella. La <strong>relatividad general</strong>
+            de Einstein nos dice que la masa hace algo parecido con el
+            <strong>espacio-tiempo</strong>: lo deforma. Cuanta más masa se
+            concentra en un lugar, más curvada queda la geometría a su alrededor.
+          </p>
+          <p>
+            Un agujero negro es la deformación llevada al extremo: tanta masa en
+            tan poco espacio que la curvatura se vuelve infinitamente profunda.
+            Llega un punto, llamado <strong>horizonte de eventos</strong>, que
+            funciona como una cascada sin retorno: una vez que la cruzas, todos
+            los caminos posibles hacia el futuro apuntan hacia el interior. Por
+            eso la luz no puede salir —no porque sea «atraída» como una piedra,
+            sino porque <em>ya no existe ninguna dirección que lleve hacia
+            afuera</em>.
+          </p>
+          <p>
+            En las fotografías reales de agujeros negros vemos un anillo
+            brillante. Conviene distinguir tres cosas: el <strong>horizonte de
+            eventos</strong> (la frontera oscura central), el <strong>disco de
+            acreción</strong> (gas muy caliente que gira a su alrededor antes de
+            caer) y el <strong>anillo de fotones</strong>, la luz que la enorme
+            gravedad curva tanto que llega a rodear el agujero antes de llegar a
+            nuestros ojos. Esa curvatura de la luz deforma la imagen del disco y
+            crea los característicos anillos luminosos.
+          </p>
+          <p class="nota">
+            La animación es una representación didáctica, no una fotografía literal.
+          </p>
+        </div>
+
+        <div class="lienzo">
+          <div class="lienzo__marco">
+            <canvas id="c-horizonte" width="760" height="680"></canvas>
+          </div>
+          <div class="controles" id="ctrl-horizonte">
+            <label class="control control--slider">
+              <span>Parámetro de impacto <code>b / r<sub>s</sub></code></span>
+              <input type="range" id="hz-impacto" min="1.2" max="5" step="0.001" value="2.58" />
+              <output id="hz-impacto-val">2.58</output>
+            </label>
+            <label class="control control--slider">
+              <span>Velocidad</span>
+              <input type="range" id="hz-velocidad" min="0.2" max="3" step="0.1" value="1" />
+              <output id="hz-velocidad-val">1.0×</output>
+            </label>
+            <div class="control control--botones">
+              <button type="button" id="hz-pausa">Pausar</button>
+              <button type="button" id="hz-reset">Reiniciar señal</button>
+            </div>
+          </div>
+          <p class="leyenda" id="hz-estado">—</p>
+          <p class="pie">
+            Mueve el <strong>parámetro de impacto</strong> para apuntar el rayo
+            de luz más cerca o más lejos del agujero. Por debajo del valor
+            crítico la luz es capturada; justo en el límite orbita en la
+            <em>esfera de fotones</em>; por encima, se curva y escapa.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================== SECCIÓN 2 ====================== -->
+    <section id="formacion" class="seccion seccion--formacion">
+      <div class="seccion__cabecera">
+        <span class="seccion__numero">02</span>
+        <h2 class="seccion__titulo">La formación</h2>
+        <p class="seccion__lema">El colapso de una estrella masiva</p>
+      </div>
+
+      <div class="seccion__cuerpo seccion__cuerpo--invertido">
+        <div class="lienzo">
+          <div class="lienzo__marco">
+            <canvas id="c-formacion" width="760" height="680"></canvas>
+          </div>
+          <div class="controles" id="ctrl-formacion">
+            <label class="control control--slider">
+              <span>Velocidad</span>
+              <input type="range" id="fm-velocidad" min="0.2" max="3" step="0.1" value="1" />
+              <output id="fm-velocidad-val">1.0×</output>
+            </label>
+            <div class="control control--botones">
+              <button type="button" id="fm-pausa">Pausar</button>
+              <button type="button" id="fm-siguiente">Siguiente etapa</button>
+              <button type="button" id="fm-reset">Reiniciar</button>
+            </div>
+          </div>
+          <p class="pie">
+            La cámara hace <em>zoom</em> a medida que la estrella se vuelve más
+            compacta. Los tamaños y tiempos son didácticos, no están a escala.
+          </p>
+        </div>
+
+        <div class="texto">
+          <p>
+            Durante casi toda su vida, una estrella vive en equilibrio: la
+            <strong>fusión nuclear</strong> en su núcleo (la unión de átomos
+            ligeros para formar otros más pesados) libera una enorme energía que
+            empuja hacia afuera y compensa exactamente la gravedad que tira hacia
+            adentro. Es como una olla a presión que se sostiene sola.
+          </p>
+          <p>
+            <strong>1 · Se agota el combustible.</strong> En estrellas muy
+            masivas la fusión avanza hasta fabricar hierro. Fusionar hierro ya no
+            libera energía, sino que la consume: la «olla» se apaga y la gravedad
+            deja de tener quien la frene.
+          </p>
+          <p>
+            <strong>2 · Colapso y supernova.</strong> El núcleo se desploma sobre
+            sí mismo en una fracción de segundo. Las capas externas rebotan y
+            salen despedidas en una explosión colosal —una <strong>supernova</strong>—
+            que por unos días puede brillar más que una galaxia entera. Queda un
+            remanente increíblemente denso.
+          </p>
+          <p>
+            <strong>3 · Se vencen las presiones cuánticas.</strong> La materia
+            tiene dos últimas defensas contra la gravedad: la
+            <strong>presión de degeneración</strong> de los electrones y, más
+            fuerte aún, la de los neutrones. Son resistencias de origen cuántico
+            que impiden que las partículas se apilen demasiado. Pero si el
+            remanente es suficientemente masivo, ni siquiera ellas aguantan.
+          </p>
+          <p>
+            <strong>4 · Nace el horizonte.</strong> Cuando toda la masa queda
+            comprimida dentro de su <strong>radio de Schwarzschild</strong> —el
+            tamaño crítico que marca el punto de no retorno de la sección
+            anterior— se forma el horizonte de eventos. Ha nacido un agujero
+            negro.
+          </p>
+          <p class="nota">
+            Este es uno de los caminos posibles: no todas las estrellas terminan así.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================== SECCIÓN 3 ====================== -->
+    <section id="hawking" class="seccion seccion--hawking">
+      <div class="seccion__cabecera">
+        <span class="seccion__numero">03</span>
+        <h2 class="seccion__titulo">La radiación de Hawking</h2>
+        <p class="seccion__lema">¿Puede desaparecer un agujero negro?</p>
+      </div>
+
+      <div class="seccion__cuerpo">
+        <div class="texto">
+          <p>
+            En 1974, Stephen Hawking propuso una idea sorprendente: los agujeros
+            negros no serían del todo negros. Debido a efectos cuánticos junto al
+            horizonte, emitirían una tenuísima <strong>radiación</strong> y, con
+            ella, perderían masa poco a poco.
+          </p>
+          <p>
+            Para entenderlo hay que saber algo extraño sobre el vacío. En física
+            cuántica, el «vacío» no está realmente vacío ni quieto: los campos que
+            llenan todo el espacio tienen pequeñas <strong>fluctuaciones</strong>
+            constantes, un hervor imposible de apagar por completo. Es como la
+            superficie del mar: aunque no haya olas grandes, siempre tiembla. Esas
+            fluctuaciones existen en todas partes, no solo en los agujeros negros.
+          </p>
+          <p>
+            <strong>1 · Fluctuación en el borde.</strong> La descripción
+            divulgativa más conocida las representa como <strong>pares de
+            partículas correlacionadas</strong> que surgen y normalmente se
+            aniquilan enseguida. Junto al horizonte, la geometría extrema del
+            espacio-tiempo cambia las reglas.
+          </p>
+          <p>
+            <strong>2 · Separación.</strong> La intensa «marea» gravitacional
+            puede separar el par antes de que se aniquile: una componente queda
+            atrapada en el interior y la otra logra escapar al espacio exterior.
+          </p>
+          <p>
+            <strong>3 · Escape y pérdida de masa.</strong> La partícula que huye
+            se interpreta como radiación de Hawking. La que cae aporta una energía
+            negativa neta, de modo que la masa del agujero negro disminuye. En
+            escalas de tiempo inimaginablemente largas, el agujero podría
+            <strong>evaporarse</strong> por completo.
+          </p>
+          <p class="nota">
+            El modelo de «pares de partículas» es una analogía para visualizar el
+            fenómeno, no su mecanismo literal. La radiación de Hawking es una
+            predicción teórica aún no observada directamente en agujeros negros
+            astrofísicos.
+          </p>
+        </div>
+
+        <div class="lienzo">
+          <div class="lienzo__marco">
+            <canvas id="c-hawking" width="760" height="680"></canvas>
+          </div>
+          <div class="controles" id="ctrl-hawking">
+            <label class="control control--slider">
+              <span>Velocidad</span>
+              <input type="range" id="hw-velocidad" min="0.2" max="3" step="0.1" value="1" />
+              <output id="hw-velocidad-val">1.0×</output>
+            </label>
+            <div class="control control--botones">
+              <button type="button" id="hw-pausa">Pausar</button>
+              <button type="button" id="hw-siguiente">Siguiente etapa</button>
+              <button type="button" id="hw-reset">Reiniciar</button>
+            </div>
+          </div>
+          <p class="pie">
+            Observa cómo, ciclo tras ciclo, el horizonte se encoge un poco: la
+            pérdida de masa está <strong>enormemente exagerada</strong> para que
+            sea visible.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================== CIERRE ====================== -->
+    <section class="cierre">
+      <div class="cierre__contenido">
+        <h2>Tres fenómenos, un mismo misterio</h2>
+        <p>
+          Los agujeros negros son el punto donde las dos grandes teorías de la
+          física se encuentran y se tensan. La <strong>relatividad general</strong>
+          explica cómo la masa curva el espacio-tiempo hasta crear un horizonte
+          del que la luz no escapa, y cómo una estrella puede colapsar hasta
+          formarlo. La <strong>física cuántica</strong> sugiere que ese mismo
+          horizonte brilla débilmente y puede, con el tiempo, desvanecerse.
+        </p>
+        <p>
+          Entender cómo encajan —o cómo chocan— estas ideas es una de las grandes
+          preguntas abiertas de la ciencia. Por eso los agujeros negros no son
+          solo objetos exóticos del cosmos: son <strong>laboratorios naturales</strong>
+          donde el universo pone a prueba sus propias leyes.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie-pagina">
+    <p>«Más allá del horizonte» · Proyecto de divulgación científica</p>
+    <p class="pie-pagina__nota">
+      Animaciones interactivas en HTML Canvas, adaptadas de simulaciones
+      originales en Python. Las representaciones son didácticas.
+    </p>
+  </footer>
+
+  <script src="assets/js/background.js"></script>
+  <script src="assets/js/horizonte.js"></script>
+  <script src="assets/js/formacion.js"></script>
+  <script src="assets/js/hawking.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
