@@ -126,16 +126,21 @@
   function particula(pos, alfa, tam, color) {
     if (alfa <= 0.01) return;
     const px = PX(pos[0]), py = PY(pos[1]);
+    ctx.save();
+    // halo (color puede ser hex o "rgb(...)"): el alfa lo aporta globalAlpha
+    ctx.globalAlpha = 0.28 * alfa;
     const g = ctx.createRadialGradient(px, py, 0, px, py, 18 * tam);
-    g.addColorStop(0, mezclarA2(color, 0.28 * alfa));
-    g.addColorStop(1, mezclarA2(color, 0));
+    g.addColorStop(0, color);
+    g.addColorStop(1, "rgba(0,0,0,0)");
     ctx.fillStyle = g;
     ctx.beginPath(); ctx.arc(px, py, 18 * tam, 0, Math.PI * 2); ctx.fill();
+    // núcleo
+    ctx.globalAlpha = 1;
     ctx.fillStyle = `rgba(255,255,255,${alfa})`;
     ctx.beginPath(); ctx.arc(px, py, 5 * Math.max(tam, 0.2), 0, Math.PI * 2); ctx.fill();
     ctx.lineWidth = 1.3; ctx.strokeStyle = color; ctx.stroke();
+    ctx.restore();
   }
-  function mezclarA2(hex, a) { const c = hexRgb(hex); return `rgba(${c[0]},${c[1]},${c[2]},${a})`; }
 
   function flecha(p0, p1, color, lw) {
     const px0 = PX(p0[0]), py0 = PY(p0[1]), px1 = PX(p1[0]), py1 = PY(p1[1]);
