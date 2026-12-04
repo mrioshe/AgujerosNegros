@@ -21,7 +21,7 @@
   --fuente-titulo: "Sora", system-ui, sans-serif;
   --fuente-texto: "Inter", system-ui, sans-serif;
 
-  --maxw: 1180px;
+  --maxw: 1320px;
   --radio: 18px;
 }
 
@@ -236,9 +236,12 @@ body::before {
 
 .seccion__cuerpo {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.3fr);
   gap: clamp(1.5rem, 4vw, 3.5rem);
   align-items: center;
+}
+.seccion__cuerpo--invertido {
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.85fr);
 }
 .seccion__cuerpo--invertido .texto { order: 2; }
 
